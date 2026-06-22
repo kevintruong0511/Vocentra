@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vocentra
+      POSTGRES_PASSWORD: vocentra
+      POSTGRES_DB: vocentra
+    ports:
+      - "5434:5432"
+    volumes:
+      - vocentra_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocentra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vocentra_pg_data:

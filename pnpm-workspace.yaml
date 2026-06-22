@@ -1,0 +1,9 @@
+packages:
+  - "Vocentra-Backend"
+  - "Vocentra-Frontend"
+  - "packages/*"
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
